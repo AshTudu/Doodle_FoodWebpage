@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doodle Bites — Good Food, Good Mood</title>
+
+  <!-- Handwritten + body fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gloria+Hallelujah&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       LOADING SCREEN (doodle "sketch-it" loader)
+  ============================================================= -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+
+      <!-- plate + food drawing itself -->
+      <svg class="loader-draw" viewBox="0 0 200 200" aria-hidden="true">
+        <!-- plate -->
+        <circle class="dl dl-1" cx="100" cy="105" r="70" fill="none"/>
+        <circle class="dl dl-2" cx="100" cy="105" r="52" fill="none"/>
+        <!-- fork (left) -->
+        <path class="dl dl-3" d="M40 50 v60 M48 50 v60 M56 50 v60 M40 110 q8 14 16 0 v40" fill="none"/>
+        <!-- knife (right) -->
+        <path class="dl dl-4" d="M160 50 q14 30 0 60 v40 M160 50 v60" fill="none"/>
+        <!-- smiley food face on the plate -->
+        <circle class="dl dl-5" cx="84" cy="98" r="4" fill="var(--ink)" stroke="none"/>
+        <circle class="dl dl-5" cx="116" cy="98" r="4" fill="var(--ink)" stroke="none"/>
+        <path class="dl dl-6" d="M82 116 q18 16 36 0" fill="none"/>
+      </svg>
+
+      <!-- doodle brand -->
+      <h1 class="loader-title">Doodle Bites</h1>
+      <p class="loader-msg" id="loaderMsg">Sharpening the markers…</p>
+
+      <!-- hand-drawn progress bar -->
+      <div class="loader-bar">
+        <span class="loader-fill" id="loaderFill"></span>
+      </div>
+
+      <!-- bouncing food doodles -->
+      <div class="loader-food" aria-hidden="true">
+        <span>🍕</span><span>🍔</span><span>🍩</span><span>🥤</span><span>🍰</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAPER TEXTURE / NOTEBOOK BACKGROUND (decorative, fixed)
+  ============================================================= -->
+  <div class="paper-grid" aria-hidden="true"></div>
+
+  <!-- Floating background doodles scattered across the page -->
+  <div class="floating-doodles" aria-hidden="true">
+    <span class="fd fd-star">★</span>
+    <span class="fd fd-heart">❤</span>
+    <span class="fd fd-swirl">~</span>
+    <span class="fd fd-plus">✦</span>
+    <span class="fd fd-coffee">☕</span>
+    <span class="fd fd-leaf">🌿</span>
+    <span class="fd fd-spark">✸</span>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================= -->
+  <header class="navbar" id="top">
+    <div class="nav-inner">
+      <!-- Logo + tagline -->
+      <a href="#top" class="brand" aria-label="Doodle Bites home">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- little hand-drawn plate doodle -->
+          <svg viewBox="0 0 60 60" width="46" height="46">
+            <circle cx="30" cy="30" r="22" class="sk-line" fill="var(--pink)"/>
+            <circle cx="30" cy="30" r="14" class="sk-line" fill="none"/>
+            <path d="M22 30 q8 -10 16 0" class="sk-line" fill="none"/>
+            <circle cx="24" cy="26" r="1.6" fill="var(--ink)"/>
+            <circle cx="36" cy="26" r="1.6" fill="var(--ink)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Doodle Bites</span>
+          <span class="brand-tag">Good Food, Good Mood</span>
+        </span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#top" class="nav-link is-active">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#specials" class="nav-link">Specials</a>
+        <a href="#blog" class="nav-link">Blog</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Cart button with doodle bag -->
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <path d="M7 10 h18 l-2 16 H9 Z" class="sk-line" fill="var(--yellow)"/>
+            <path d="M12 10 v-2 a4 4 0 0 1 8 0 v2" class="sk-line" fill="none"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <!-- Mobile hamburger (doodle lines) -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================= -->
+  <section class="hero" id="hero">
+    <!-- doodle decorations -->
+    <span class="doodle doodle-arrow-1" aria-hidden="true">
+      <svg viewBox="0 0 80 60" width="80" height="60">
+        <path d="M5 50 q30 -45 65 -20" class="sk-line" fill="none"/>
+        <path d="M60 22 l10 8 l-12 4" class="sk-line" fill="none"/>
+      </svg>
+    </span>
+    <span class="doodle doodle-star-1" aria-hidden="true">✦</span>
+    <span class="doodle doodle-heart-1" aria-hidden="true">❤</span>
+
+    <div class="hero-inner">
+      <!-- Left: copy -->
+      <div class="hero-copy">
+        <span class="hero-badge">✷ freshly doodled daily ✷</span>
+        <h1 class="hero-title">
+          Delicious Food
+          <span class="hl">Made With Love</span> ❤️
+        </h1>
+        <p class="hero-sub">
+          Fresh ingredients, unique recipes and a pinch of love in
+          every single bite. Pull up a chair, friend.
+        </p>
+        <div class="hero-btns">
+          <a href="#menu" class="btn btn-primary">Order Now</a>
+          <a href="#menu" class="btn btn-ghost">Explore Menu →</a>
+        </div>
+
+        <!-- little stats with doodle dividers -->
+        <div class="hero-stats">
+          <div><strong>120+</strong><span>recipes</span></div>
+          <i class="dash">/</i>
+          <div><strong>15min</strong><span>delivery</span></div>
+          <i class="dash">/</i>
+          <div><strong>4.9★</strong><span>rating</span></div>
+        </div>
+      </div>
+
+      <!-- Right: big food illustration -->
+      <div class="hero-art">
+        <!-- speech bubble -->
+        <div class="speech-bubble">YUM!</div>
+
+        <!-- hand-drawn bowl of makhana (puffed lotus seeds) SVG -->
+        <svg class="hero-food" viewBox="0 0 320 300" role="img" aria-label="Doodled bowl of makhana">
+          <!-- plate glow under bowl -->
+          <ellipse cx="160" cy="252" rx="120" ry="22" fill="var(--green)" opacity=".45"/>
+
+          <!-- a few makhana that escaped the bowl (scattered around) -->
+          <g class="sk-line" fill="#FFFDF5">
+            <path d="M60 150 q-6 -10 4 -14 q12 -3 12 8 q1 11 -10 11 q-8 0 -6 -5 Z"/>
+            <path d="M250 120 q-7 -11 4 -15 q13 -3 13 9 q0 12 -11 11 q-8 0 -6 -5 Z"/>
+            <path d="M270 175 q-6 -9 4 -13 q11 -2 11 8 q0 10 -10 10 q-7 0 -5 -5 Z"/>
+          </g>
+          <!-- little crinkle marks on the escaped makhana -->
+          <g class="sk-line" fill="none" stroke-width="1.6">
+            <path d="M64 144 q5 3 9 0"/><path d="M254 114 q5 3 10 0"/><path d="M273 169 q4 3 9 0"/>
+          </g>
+
+          <!-- mound of makhana inside the bowl -->
+          <g class="sk-line" fill="#FFFDF5">
+            <path d="M96 176 q-7 -12 5 -17 q15 -4 15 9 q1 13 -12 13 q-10 0 -8 -5 Z"/>
+            <path d="M128 166 q-7 -12 5 -17 q15 -4 15 9 q1 13 -12 13 q-10 0 -8 -5 Z"/>
+            <path d="M160 160 q-7 -12 5 -17 q15 -4 15 9 q1 13 -12 13 q-10 0 -8 -5 Z"/>
+            <path d="M192 166 q-7 -12 5 -17 q15 -4 15 9 q1 13 -12 13 q-10 0 -8 -5 Z"/>
+            <path d="M224 178 q-7 -12 5 -17 q15 -4 15 9 q1 13 -12 13 q-10 0 -8 -5 Z"/>
+            <path d="M112 196 q-7 -12 5 -17 q15 -4 15 9 q1 13 -12 13 q-10 0 -8 -5 Z"/>
+            <path d="M144 188 q-7 -12 5 -17 q15 -4 15 9 q1 13 -12 13 q-10 0 -8 -5 Z"/>
+            <path d="M176 184 q-7 -12 5 -17 q15 -4 15 9 q1 13 -12 13 q-10 0 -8 -5 Z"/>
+            <path d="M208 196 q-7 -12 5 -17 q15 -4 15 9 q1 13 -12 13 q-10 0 -8 -5 Z"/>
+          </g>
+          <!-- crinkle texture lines on the mound makhana -->
+          <g class="sk-line" fill="none" stroke-width="1.6">
+            <path d="M101 170 q6 3 11 0"/><path d="M133 160 q6 3 11 0"/>
+            <path d="M165 154 q6 3 11 0"/><path d="M197 160 q6 3 11 0"/>
+            <path d="M229 172 q6 3 11 0"/><path d="M149 182 q6 3 11 0"/>
+            <path d="M181 178 q6 3 11 0"/>
+          </g>
+
+          <!-- the bowl -->
+          <path d="M70 196 q90 44 180 0 q-14 64 -90 64 q-76 0 -90 -64 Z"
+                class="sk-line" fill="var(--orange)"/>
+          <!-- bowl rim -->
+          <path d="M70 196 q90 44 180 0" class="sk-line" fill="none"/>
+          <!-- bowl shine -->
+          <path d="M104 234 q12 14 28 16" class="sk-line" fill="none" stroke-width="1.8"/>
+
+          <!-- cute face on the bowl -->
+          <circle cx="138" cy="232" r="2.6" fill="var(--ink)"/>
+          <circle cx="182" cy="232" r="2.6" fill="var(--ink)"/>
+          <path d="M152 238 q8 7 16 0" class="sk-line" fill="none"/>
+          <!-- rosy cheeks -->
+          <ellipse cx="126" cy="240" rx="6" ry="3.5" fill="var(--pink)" opacity=".7"/>
+          <ellipse cx="194" cy="240" rx="6" ry="3.5" fill="var(--pink)" opacity=".7"/>
+
+          <!-- steam (freshly roasted!) -->
+          <g class="sk-line" fill="none">
+            <path d="M150 150 q-8 -12 0 -22 q8 -10 0 -22"/>
+            <path d="M172 150 q-8 -12 0 -22 q8 -10 0 -22"/>
+          </g>
+        </svg>
+
+        <!-- orbiting small doodles -->
+        <span class="orbit orbit-coffee" aria-hidden="true">☕</span>
+        <span class="orbit orbit-leaf" aria-hidden="true">🌱</span>
+        <span class="orbit orbit-star" aria-hidden="true">★</span>
+      </div>
+    </div>
+
+    <!-- scroll cue -->
+    <div class="scroll-cue" aria-hidden="true">
+      <span>scroll</span>
+      <svg viewBox="0 0 24 40" width="20" height="34">
+        <path d="M12 4 v26" class="sk-line"/>
+        <path d="M5 24 l7 8 l7 -8" class="sk-line" fill="none"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CATEGORY SECTION
+  ============================================================= -->
+  <section class="categories reveal" id="categories">
+    <h2 class="sec-title">Pick a <span class="hl-green">Craving</span></h2>
+    <p class="sec-sub">Tap a doodle, fill your plate.</p>
+
+    <div class="cat-row">
+      <button class="cat-pill" data-cat="Pizza"><span class="cat-emoji">🍕</span>Pizza</button>
+      <button class="cat-pill" data-cat="Burger"><span class="cat-emoji">🍔</span>Burger</button>
+      <button class="cat-pill" data-cat="Desserts"><span class="cat-emoji">🍰</span>Desserts</button>
+      <button class="cat-pill" data-cat="Drinks"><span class="cat-emoji">🥤</span>Drinks</button>
+      <button class="cat-pill" data-cat="Healthy"><span class="cat-emoji">🥗</span>Healthy</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURED MENU
+  ============================================================= -->
+  <section class="menu reveal" id="menu">
+    <span class="doodle doodle-squiggle" aria-hidden="true">~~~</span>
+    <h2 class="sec-title">Today's <span class="hl">Favorites</span></h2>
+    <p class="sec-sub">Hand-picked, hand-drawn, heart-made.</p>
+
+    <!-- Cards injected by JS into this grid -->
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- ============================================================
+       WHY CHOOSE US
+  ============================================================= -->
+  <section class="why reveal" id="why">
+    <h2 class="sec-title">Why <span class="hl-pink">Doodle Bites?</span></h2>
+    <div class="why-grid">
+      <article class="why-card">
+        <span class="why-ic">🌽</span>
+        <h3>Fresh Ingredients</h3>
+        <p>Sourced from local farms every single morning.</p>
+        <span class="why-star">★</span>
+      </article>
+      <article class="why-card">
+        <span class="why-ic">🛵</span>
+        <h3>Fast Delivery</h3>
+        <p>Hot, happy and at your door in fifteen minutes.</p>
+        <span class="why-star">✦</span>
+      </article>
+      <article class="why-card">
+        <span class="why-ic">🥘</span>
+        <h3>Homemade Recipes</h3>
+        <p>Grandma-approved recipes with a doodle twist.</p>
+        <span class="why-star">❤</span>
+      </article>
+      <article class="why-card">
+        <span class="why-ic">🥑</span>
+        <h3>Healthy Options</h3>
+        <p>Plenty of greens that actually taste amazing.</p>
+        <span class="why-star">✸</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SPECIALS BANNER
+  ============================================================= -->
+  <section class="specials reveal" id="specials">
+    <div class="specials-card">
+      <div class="specials-copy">
+        <span class="hero-badge">limited time ✷</span>
+        <h2>Weekend <span class="hl">Combo Box</span></h2>
+        <p>Pizza + Burger + Smoothie for the whole gang. Save 30% every Saturday &amp; Sunday.</p>
+        <button class="btn btn-primary" data-add="Combo Box" data-price="14.99">Grab the Combo</button>
+      </div>
+      <div class="specials-art" aria-hidden="true">
+        <span class="big-emoji">🍕</span>
+        <span class="big-emoji">🍔</span>
+        <span class="big-emoji">🥤</span>
+        <span class="discount-tag">-30%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION (story + doodle timeline)
+  ============================================================= -->
+  <section class="about reveal" id="about">
+    <div class="about-art" aria-hidden="true">
+      <svg viewBox="0 0 260 260" width="100%">
+        <circle cx="130" cy="130" r="100" class="sk-line" fill="var(--yellow)" opacity=".5"/>
+        <path d="M70 150 q60 60 120 0" class="sk-line" fill="none"/>
+        <circle cx="95" cy="110" r="6" fill="var(--ink)"/>
+        <circle cx="165" cy="110" r="6" fill="var(--ink)"/>
+        <text x="130" y="70" text-anchor="middle" font-size="30">🍳</text>
+      </svg>
+    </div>
+    <div class="about-copy">
+      <h2 class="sec-title">Our Little <span class="hl-green">Story</span></h2>
+      <p>Doodle Bites started in a tiny kitchen with a sketchbook, a marker
+      pen and a serious love for food. We doodled our dream menu before we
+      ever cooked it — and somehow, it all came true.</p>
+
+      <!-- doodle timeline -->
+      <ul class="timeline">
+        <li><b>2019</b> First doodle on a napkin ✏️</li>
+        <li><b>2021</b> Opened our cozy corner café ☕</li>
+        <li><b>2023</b> Went fully delivery-friendly 🛵</li>
+        <li><b>2025</b> 50,000 happy bellies &amp; counting ❤️</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS (sticky notes)
+  ============================================================= -->
+  <section class="testimonials reveal" id="reviews">
+    <h2 class="sec-title">Happy <span class="hl-pink">Doodlers</span></h2>
+    <div class="notes">
+      <figure class="note note-yellow">
+        <div class="note-rate">★★★★★</div>
+        <blockquote>"The pizza literally smiled at me. Best lunch of my week!"</blockquote>
+        <figcaption><span class="avatar">M</span> Maya R.</figcaption>
+      </figure>
+      <figure class="note note-pink">
+        <div class="note-rate">★★★★★</div>
+        <blockquote>"Cutest packaging ever and the burger was unreal. Ordering again."</blockquote>
+        <figcaption><span class="avatar">J</span> Jordan K.</figcaption>
+      </figure>
+      <figure class="note note-green">
+        <div class="note-rate">★★★★☆</div>
+        <blockquote>"Smoothies taste like a warm hug. The doodles made me grin."</blockquote>
+        <figcaption><span class="avatar">A</span> Aisha L.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BLOG SECTION
+  ============================================================= -->
+  <section class="blog reveal" id="blog">
+    <h2 class="sec-title">From the <span class="hl">Sketchbook</span></h2>
+    <p class="sec-sub">Recipes, doodles &amp; kitchen tales.</p>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <div class="blog-thumb" style="--c:var(--orange)">🍕</div>
+        <span class="blog-tag">Recipes</span>
+        <h3>5 Pizza Doodles You Can Eat</h3>
+        <p>Turn dinner into a tiny art project the kids will devour.</p>
+        <a href="#blog" class="read-more">Read more →</a>
+      </article>
+      <article class="blog-card">
+        <div class="blog-thumb" style="--c:var(--green)">🥗</div>
+        <span class="blog-tag">Healthy</span>
+        <h3>Greens That Don't Taste Sad</h3>
+        <p>Our secret dressing that makes salad genuinely exciting.</p>
+        <a href="#blog" class="read-more">Read more →</a>
+      </article>
+      <article class="blog-card">
+        <div class="blog-thumb" style="--c:var(--brown)">☕</div>
+        <span class="blog-tag">Café</span>
+        <h3>The Perfect Cozy Latte</h3>
+        <p>How we draw little hearts in the foam, every time.</p>
+        <a href="#blog" class="read-more">Read more →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEWSLETTER + CONTACT
+  ============================================================= -->
+  <section class="newsletter reveal" id="contact">
+    <div class="news-card">
+      <h2>Join the <span class="hl-green">Doodle Club</span> ✉️</h2>
+      <p>Sketchy discounts, fresh recipes and surprise treats in your inbox.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" id="newsEmail" placeholder="your@email.com" aria-label="Email address" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <small class="news-msg" id="newsMsg" role="status"></small>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Doodle Bites</span>
+        <p class="brand-tag">Good Food, Good Mood</p>
+        <p class="foot-note">Made with marker pens &amp; lots of ❤️</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#specials">Specials</a>
+        <a href="#blog">Blog</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#contact">hello@doodlebites.fun</a>
+        <a href="#contact">+1 (555) 012-3456</a>
+        <a href="#contact">12 Sketch Lane, Cozytown</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="Twitter">✦</a>
+          <a href="#" aria-label="Facebook">❋</a>
+          <a href="#" aria-label="TikTok">♪</a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© 2025 Doodle Bites — all doodles hand-drawn with love.</p>
+  </footer>
+
+  <!-- ============================================================
+       CART SIDEBAR + OVERLAY
+  ============================================================= -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-head">
+      <h3>Your Basket 🧺</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your basket is empty — go doodle something tasty! 🍩</p>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn btn-primary cart-checkout" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- toast -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
